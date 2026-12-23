@@ -4,29 +4,29 @@ const AIRBNB_URL = 'https://www.airbnb.fr/rooms/1625316181577908591';
 
 const featuredReviews = [
   {
-    summary: 'Lilia remercie les hôtes pour leur accueil chaleureux, leur souplesse au départ et ce séjour qui lui a permis de découvrir les Alpes Mancelles.',
+    text: 'Un grand merci Claude et Marie Renée pour votre accueil chaleureux et votre gentillesse !\nNous avons passé un excellent séjour dans votre gîte, idéalement situé pour découvrir les Alpes Mancelles.\nMerci également pour votre flexibilité concernant notre départ.\nNous repartons avec de très bons souvenirs !\nÀ très bientôt 😊',
     author: 'Lilia',
-    date: 'Octobre 2026',
+    date: '11 octobre 2026',
   },
   {
-    summary: 'En famille, Jessika a apprécié le confort de la maison, sa décoration soignée, le calme et la disponibilité des hôtes.',
+    text: 'Nous avons passé un très agréable séjour en famille chez Claude et Marie Renée. La maison est très confortable, agréable et décorée avec soin. Calme et nature dans cet environnement nous ont permis de nous ressourcer! Claude et Marie Renée sont des hôtes charmants et disponibles. Nous recommandons fortement!!!',
     author: 'Jessika',
-    date: 'Août 2026',
+    date: '26 août 2026',
   },
   {
-    summary: 'Jade recommande la maison pour explorer les Alpes Mancelles et se retrouver en famille ou entre amis dans un lieu calme.',
+    text: 'Excellente maison pour venir découvrir les Alpes Mancelles. Clos des Marie René sont des hôtes très accueillants. Le lieu est calme et paisible, idéal pour se retrouver en famille et en amis. Adresse à retenir.',
     author: 'Jade',
-    date: 'Août 2026',
+    date: '20 août 2026',
   },
   {
-    summary: 'Bruno souligne la propreté, les équipements, la terrasse et le calme de la maison, appréciés même pendant la canicule.',
+    text: 'Tres bon sejour dans cette maison tres agreable pendant cette canicule! Maison tres bien equipee, terrasse agreable, tres propre et quel calme! Bref, des vacances reposantes dans une propriete impeccable! Les proprietaires sont tres acceuillants!  A recommander\nBruno et laure',
     author: 'Bruno',
-    date: 'Août 2026',
+    date: '16 août 2026',
   },
   {
-    summary: 'Marie-Hélène a aimé l’accueil des hôtes, la maison propre et bien équipée, ainsi que les loisirs sur place, dont les jeux et le hamac.',
+    text: "Claude et Marie Renée sont tous simplement adorables : un accueil chaleureux, une maison propre soignée bien équipée et des loisirs en plus (jeux, hamac...). Le cadre est merveilleux car on n'a pas de voisins à moins de 300m (mais très beaux villages à côté à moins de 10min). Un petit coin de paradis tout était parfait. À ne pas manquer !😄",
     author: 'Marie-Hélène',
-    date: 'Août 2026',
+    date: '7 août 2026',
   },
 ];
 
@@ -60,7 +60,7 @@ export function ReviewHighlight() {
           <p className="mt-1 text-sm text-gray-600">
             Tous les voyageurs nous notent 5,0 sur l&apos;ensemble des critères Airbnb.
           </p>
-          <p className="mt-2 text-xs text-gray-500">Résumés des 5 avis les plus récents · 10 avis au total</p>
+          <p className="mt-2 text-xs text-gray-500">Les 5 avis les plus récents · 10 avis au total</p>
 
           <div className="mt-5 rounded-2xl border border-amber-100 bg-amber-50/50 p-4">
             <div className="grid grid-cols-1 gap-3 text-left sm:grid-cols-2 lg:grid-cols-4">
@@ -75,16 +75,16 @@ export function ReviewHighlight() {
 
           <div className="mt-6 grid gap-6 text-left md:grid-cols-2">
             {featuredReviews.map((review) => (
-              <article
+              <blockquote
                 key={review.author}
                 className="rounded-2xl border border-amber-100 bg-amber-50/40 p-5 text-base font-medium leading-relaxed text-gray-800 md:text-lg"
               >
-                <p>{review.summary}</p>
+                <p className="whitespace-pre-line">{review.text}</p>
                 <footer className="mt-4 flex flex-col gap-0.5">
                   <span className="text-sm font-semibold text-amber-800">— {review.author}</span>
                   <span className="text-xs text-gray-500">{review.date}</span>
                 </footer>
-              </article>
+              </blockquote>
             ))}
           </div>
           <a
