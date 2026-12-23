@@ -1,30 +1,32 @@
 import { Star, Users } from 'lucide-react';
 
+const AIRBNB_URL = 'https://www.airbnb.fr/rooms/1625316181577908591';
+
 const featuredReviews = [
   {
-    text: 'Super séjour, accueil charmant, convivial et attentionné !',
-    author: 'Éloïse',
-    meta: 'Mardi 26 mai 2026',
+    summary: 'Lilia remercie les hôtes pour leur accueil chaleureux, leur souplesse au départ et ce séjour qui lui a permis de découvrir les Alpes Mancelles.',
+    author: 'Lilia',
+    date: 'Octobre 2026',
   },
   {
-    text: 'Un petit coin de paradis pour ceux qui aiment la nature et le calme !! Nous remercions chaleureusement Claude et Marie-Renée pour leur accueil, leur gentillesse et leurs petites attentions pendant notre séjour dans leur magnifique logement.',
-    author: 'Angéline',
-    meta: 'Dimanche 17 mai 2026',
+    summary: 'En famille, Jessika a apprécié le confort de la maison, sa décoration soignée, le calme et la disponibilité des hôtes.',
+    author: 'Jessika',
+    date: 'Août 2026',
   },
   {
-    text: 'Claude et Marie Renée sont tous simplement adorables : un accueil chaleureux, une maison propre soignée bien équipée et des loisirs en plus (jeux, hamac...). Le cadre est merveilleux car on n\'a pas de voisins à moins de 300 m, et de très beaux villages à côté à moins de 10 minutes. Un petit coin de paradis, tout était parfait. À ne pas manquer !',
+    summary: 'Jade recommande la maison pour explorer les Alpes Mancelles et se retrouver en famille ou entre amis dans un lieu calme.',
+    author: 'Jade',
+    date: 'Août 2026',
+  },
+  {
+    summary: 'Bruno souligne la propreté, les équipements, la terrasse et le calme de la maison, appréciés même pendant la canicule.',
+    author: 'Bruno',
+    date: 'Août 2026',
+  },
+  {
+    summary: 'Marie-Hélène a aimé l’accueil des hôtes, la maison propre et bien équipée, ainsi que les loisirs sur place, dont les jeux et le hamac.',
     author: 'Marie-Hélène',
-    meta: 'Il y a 3 jours · Séjour de quelques nuits',
-  },
-  {
-    text: 'Maison très propre, au calme, dans un grand jardin arboré. Nous avons particulièrement apprécié le repos dans le hamac, les parties de ping-pong et les repas en plein air. Bien situé pour rejoindre rapidement les départs de randonnée en voiture. Hôtes très agréables.',
-    author: 'Geraldine',
-    meta: 'Il y a 1 semaine · Séjour de plus d\'une semaine',
-  },
-  {
-    text: 'Maison de caractère, paisible, très confortable. Nos charmants hôtes ont pensé à tout pour faire de notre séjour un moment de détente total et profiter des belles randonnées alentour. Merci à Claude et Marie Renée pour leur accueil.',
-    author: 'Jérôme',
-    meta: 'Il y a 3 semaines · Séjour de quelques nuits',
+    date: 'Août 2026',
   },
 ];
 
@@ -46,7 +48,7 @@ export function ReviewHighlight() {
           <div className="flex items-center justify-center gap-2">
             <Users size={18} className="text-amber-600" />
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-amber-700">
-              Idéal en famille · Avis Airbnb récents
+              Avis voyageurs sur Airbnb
             </p>
           </div>
           <div className="mt-4 flex items-center justify-center gap-1 text-amber-500" aria-label="Avis 5 étoiles">
@@ -58,7 +60,7 @@ export function ReviewHighlight() {
           <p className="mt-1 text-sm text-gray-600">
             Tous les voyageurs nous notent 5,0 sur l&apos;ensemble des critères Airbnb.
           </p>
-          <p className="mt-2 text-xs text-gray-500">Les 5 derniers avis</p>
+          <p className="mt-2 text-xs text-gray-500">Résumés des 5 avis les plus récents · 10 avis au total</p>
 
           <div className="mt-5 rounded-2xl border border-amber-100 bg-amber-50/50 p-4">
             <div className="grid grid-cols-1 gap-3 text-left sm:grid-cols-2 lg:grid-cols-4">
@@ -73,20 +75,26 @@ export function ReviewHighlight() {
 
           <div className="mt-6 grid gap-6 text-left md:grid-cols-2">
             {featuredReviews.map((review) => (
-              <blockquote
-                key={review.text}
+              <article
+                key={review.author}
                 className="rounded-2xl border border-amber-100 bg-amber-50/40 p-5 text-base font-medium leading-relaxed text-gray-800 md:text-lg"
               >
-                <p>"{review.text}"</p>
+                <p>{review.summary}</p>
                 <footer className="mt-4 flex flex-col gap-0.5">
                   <span className="text-sm font-semibold text-amber-800">— {review.author}</span>
-                  {review.meta && (
-                    <span className="text-xs text-gray-400">{review.meta}</span>
-                  )}
+                  <span className="text-xs text-gray-500">{review.date}</span>
                 </footer>
-              </blockquote>
+              </article>
             ))}
           </div>
+          <a
+            href={AIRBNB_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-8 inline-block font-semibold text-amber-800 underline underline-offset-4 hover:text-amber-900"
+          >
+            Lire tous les avis sur Airbnb
+          </a>
         </div>
       </div>
     </section>
